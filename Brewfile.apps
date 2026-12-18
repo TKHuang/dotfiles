@@ -1,0 +1,37 @@
+# Apps
+cask 'caffeine'
+cask 'claude'
+cask 'claude-code'
+cask 'cyberduck'
+cask 'discord'
+cask 'imageoptim'
+cask 'insomnia'
+cask 'tableplus'
+cask 'telegram-desktop'
+cask 'transmit'
+cask 'visual-studio-code'
+cask 'zoom'
+cask 'warp'
+
+# Quicklook
+cask 'qlmarkdown'
+# cask 'quicklook-json'
+cask 'syntax-highlight'
+cask 'qlvideo'
+cask 'qlimagesize'
+cask 'mdimagesizemdimporter'
+
+# Fonts
+cask 'font-lato'
+cask 'font-open-sans'
+cask 'font-roboto'
+cask 'font-source-code-pro-for-powerline'
+cask 'font-source-code-pro'
+cask 'font-source-sans-pro'
+cask 'font-hack-nerd-font'
+
+# Mac App Store
+mas 'Keynote', id: 409183694
+mas 'Spark', id: 1176895641
+mas 'Speedtest', id: 1153157709
+mas 'Bitwarden', id: 1352778147

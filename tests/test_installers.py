@@ -6,7 +6,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRATCH = ROOT / '.amp/in/orb-backup'
+SCRATCH = Path(tempfile.gettempdir())
 
 
 class InstallerTests(unittest.TestCase):
@@ -28,7 +28,7 @@ class InstallerTests(unittest.TestCase):
 
     def run_installer(self, success=True):
         result = subprocess.run(
-            ['/bin/bash', str(ROOT / 'install-configs.sh'), str(self.home)],
+            ['/bin/bash', str(ROOT / 'install-configs.sh'), '--upstream', str(self.home)],
             env=self.env, capture_output=True, text=True, timeout=30,
         )
         if success:

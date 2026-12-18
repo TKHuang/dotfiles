@@ -1,2 +1,27 @@
 /.gitconfig.local
 /.amp/portals/*
+
+__pycache__/
+*.zwc
+
+
+# Private overrides, credentials and installer backups
+.env
+.env.*
+*.local.zsh
+*.before-dotfiles.*
+/ssh/config.local
+/ssh/id_*
+/.ssh/
+/.aws/
+/.kube/
+/.gnupg/
+.git-credentials
+.netrc
+.npmrc
+auth.json
+credentials.json
+*.pem
+*.p12
+*.pfx
+*.key

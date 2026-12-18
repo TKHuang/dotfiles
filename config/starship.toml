@@ -1,0 +1,160 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[░▒▓](#a3aed2)\
+$os\
+$username\
+$hostname\
+[](bg:#769ff0 fg:#a3aed2)\
+$directory\
+[](fg:#769ff0 bg:#394260)\
+$git_branch\
+$git_status\
+[](fg:#394260)\
+$fill\
+[](fg:#212736)\
+$cmd_duration\
+$status\
+$nodejs\
+$rust\
+$golang\
+$php\
+$python\
+[](fg:#1d2230 bg:#212736)\
+$time\
+[](fg:#1d2230)\
+\n$character"""
+
+add_newline = true
+command_timeout = 3000
+
+# ─── OS Icon ─────────────────────────────────────────────────────────────────
+[os]
+disabled = false
+style = "bg:#a3aed2 fg:#090c0c"
+format = '[ $symbol](bg:#a3aed2 fg:#090c0c)'
+
+[os.symbols]
+Macos = ""
+Linux = ""
+Windows = ""
+
+# ─── Username (p10k context: only on SSH or root) ────────────────────────────
+[username]
+show_always = false
+style_user = "bg:#a3aed2 fg:#090c0c"
+style_root = "bold bg:#a3aed2 fg:#b8860b"
+format = '[ $user](bg:#a3aed2 fg:#090c0c)'
+
+# ─── Hostname (p10k context: only on SSH) ────────────────────────────────────
+[hostname]
+ssh_only = true
+style = "bg:#a3aed2 fg:#090c0c"
+format = '[@$hostname ](bg:#a3aed2 fg:#090c0c)'
+trim_at = "."
+ssh_symbol = ""
+
+# ─── Directory ───────────────────────────────────────────────────────────────
+[directory]
+style = "fg:#e3e5e5 bg:#769ff0"
+format = "[ $path ]($style)[$read_only]($read_only_style)"
+truncation_length = 5
+truncate_to_repo = false
+truncation_symbol = "…/"
+read_only = " 󰌾"
+read_only_style = "fg:#e3e5e5 bg:#769ff0"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+# ─── Git Branch ──────────────────────────────────────────────────────────────
+[git_branch]
+symbol = ""
+style = "bg:#394260"
+format = '[[ $symbol $branch(:$remote_branch) ](fg:#769ff0 bg:#394260)]($style)'
+truncation_length = 32
+truncation_symbol = "…"
+
+# ─── Git Status (p10k-style counts) ──────────────────────────────────────────
+[git_status]
+style = "bg:#394260"
+format = '[[($all_status$ahead_behind )](fg:#769ff0 bg:#394260)]($style)'
+conflicted = "[~${count}](fg:#e06c75 bg:#394260) "
+ahead = "[⇡${count}](fg:#98c379 bg:#394260)"
+behind = "[⇣${count}](fg:#98c379 bg:#394260)"
+diverged = "[⇕ ⇡${ahead_count} ⇣${behind_count}](fg:#e5c07b bg:#394260) "
+up_to_date = ""
+untracked = "[?${count}](fg:#61afef bg:#394260) "
+stashed = "[*${count}](fg:#98c379 bg:#394260) "
+modified = "[!${count}](fg:#e5c07b bg:#394260) "
+staged = "[+${count}](fg:#98c379 bg:#394260) "
+renamed = "[»${count}](fg:#c678dd bg:#394260) "
+deleted = "[✘${count}](fg:#e06c75 bg:#394260) "
+
+# ─── Fill (p10k gap between left and right) ──────────────────────────────────
+[fill]
+symbol = ' '
+style = 'fg:#3b4261'
+
+# ─── Right side (reversed powerline with rounded arrows) ─────────────────────
+
+[cmd_duration]
+min_time = 3_000
+format = '[  $duration ](fg:#769ff0 bg:#212736)'
+show_milliseconds = false
+
+[status]
+disabled = false
+format = '[ $symbol$status ](fg:#e06c75 bg:#212736)'
+symbol = '✘ '
+success_symbol = ''
+not_executable_symbol = '🚫 '
+not_found_symbol = '🔍 '
+sigint_symbol = '✘ '
+signal_symbol = '⚡'
+style = 'fg:#e06c75'
+recognize_signal_code = true
+map_symbol = true
+pipestatus = true
+pipestatus_separator = '|'
+pipestatus_format = '[$pipestatus => $symbol$status ](fg:#e06c75 bg:#212736)'
+
+[nodejs]
+symbol = ""
+format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:#212736"
+
+[rust]
+symbol = ""
+format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:#212736"
+
+[golang]
+symbol = ""
+format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:#212736"
+
+[php]
+symbol = ""
+format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:#212736"
+
+[python]
+symbol = ""
+format = '[[ $symbol ($version)(\($virtualenv\)) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:#212736"
+
+[time]
+disabled = false
+time_format = "%T"
+format = '[[  $time ](fg:#a0a9cb bg:#1d2230)]($style)'
+style = "bg:#1d2230"
+
+# ─── Character (p10k prompt_char) ────────────────────────────────────────────
+[character]
+success_symbol = '[❯](bold fg:#98c379)'
+error_symbol = '[❯](bold fg:#e06c75)'
+vimcmd_symbol = '[❮](bold fg:#98c379)'

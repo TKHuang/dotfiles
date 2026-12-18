@@ -2,6 +2,11 @@
 set -eu
 
 dotfiles_dir="$(cd "$(dirname "$0")" && pwd)"
+mode=shell
+if [[ ${1:-} == --upstream ]]; then
+    mode=upstream
+    shift
+fi
 config_home="${1:-$HOME}"
 
 if [[ "$config_home" != /* ]]; then
@@ -37,6 +42,44 @@ link_config() {
 
     ln -s "$config_source" "$config_target"
 }
+
+if [[ $mode == shell ]]; then
+    # Rebuild pre-migration compiled scripts and completion caches on next startup.
+    for cache in .zshrc.zwc .antigenrc.zwc .antigen/init.zsh .antigen/init.zsh.zwc .antigen/.zcompdump .antigen/.zcompdump.zwc; do
+        if [[ -f "$config_home/$cache" && ! -L "$config_home/$cache" ]]; then
+            rm -f "$config_home/$cache"
+        fi
+    done
+    mkdir -p "$config_home/.config/git" "$config_home/.config/btop" "$config_home/.ssh"
+    chmod 700 "$config_home/.ssh"
+    for name in .zshenv .zprofile .zshrc .zlogin .zlogout .antigenrc .tmux.conf .tmux.conf.local .vimrc .tarignore; do
+        link_config "$dotfiles_dir/$name" "$config_home/$name"
+    done
+    link_config "$dotfiles_dir/config/starship.toml" "$config_home/.config/starship.toml"
+    link_config "$dotfiles_dir/config/git/global-ignore" "$config_home/.gitignore"
+    link_config "$dotfiles_dir/config/git/ignore" "$config_home/.config/git/ignore"
+    link_config "$dotfiles_dir/config/btop/btop.conf" "$config_home/.config/btop/btop.conf"
+    cursor="$config_home/Library/Application Support/Cursor/User"
+    bar="$config_home/.config/sketchybar"
+    mkdir -p "$cursor/snippets" "$bar/plugins"
+    link_config "$dotfiles_dir/config/cursor/keybindings.json" "$cursor/keybindings.json"
+    for file in "$dotfiles_dir"/config/cursor/snippets/*.json; do
+        link_config "$file" "$cursor/snippets/${file##*/}"
+    done
+    link_config "$dotfiles_dir/config/sketchybar/sketchybarrc" "$bar/sketchybarrc"
+    for file in "$dotfiles_dir"/config/sketchybar/plugins/*.sh; do
+        link_config "$file" "$bar/plugins/${file##*/}"
+    done
+
+    # Keep private hosts and Git identity local, including future edits.
+    if [[ ! -e "$config_home/.gitconfig" && ! -L "$config_home/.gitconfig" ]]; then
+        (umask 077; printf '[include]\n    path = ~/.dotfiles/config/git/config\n' > "$config_home/.gitconfig")
+    fi
+    if [[ ! -e "$config_home/.ssh/config" && ! -L "$config_home/.ssh/config" ]]; then
+        (umask 077; echo 'Include ~/.dotfiles/ssh/common' > "$config_home/.ssh/config")
+    fi
+    exit 0
+fi
 
 mkdir -p "$config_home/.ssh"
 chmod 700 "$config_home/.ssh"
